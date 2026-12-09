@@ -1,0 +1,112 @@
+
+<div class="dashboard-page">
+
+  <!-- TOP NAVIGATION -->
+  <header class="dashboard-navbar">
+    <div class="navbar-brand">
+      <h2>Dashboard</h2>
+    </div>
+
+    <nav class="navbar-links">
+      <a routerLink="/admin" class="active">Overview</a>
+      <a routerLink="/admin/tasks">Tasks</a>
+      <a routerLink="/admin/users">User Management</a>
+    </nav>
+
+    <div class="navbar-user">
+      @if (currentUser(); as user) {
+        <span>{{ user.name }} · {{ user.role }}</span>
+      }
+
+      <button class="logout-btn" (click)="logout()">
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="dashboard-container">
+
+    <!-- WELCOME CARD -->
+    <section class="dashboard-card welcome-card">
+
+      <h1>Welcome to Your Dashboard</h1>
+
+      @if (currentUser(); as user) {
+        <div class="account-details">
+          <p>
+            You are logged in as <strong>{{ user.email }}</strong>
+          </p>
+
+          <p>Role: <strong>{{ user.role }}</strong></p>
+
+          <p>Age: {{ user.age ?? 'Not available' }}</p>
+
+          <p>
+            Account created:
+            {{ user.createdAt | date:'medium' }}
+          </p>
+        </div>
+      }
+
+      <div class="welcome-actions">
+        <a routerLink="/admin/tasks" class="primary-btn">
+          Open Tasks
+        </a>
+
+        <button class="secondary-btn" (click)="verifySession()">
+          Verify Session (/api/auth/me)
+        </button>
+
+        <a routerLink="/admin/users" class="secondary-btn">
+          Manage Users
+        </a>
+      </div>
+
+      @if (sessionMessage()) {
+        <p
+          class="session-message"
+          [class.session-success]="sessionVerified()">
+          {{ sessionMessage() }}
+        </p>
+      }
+
+    </section>
+
+    <!-- AUTHENTICATION STATUS -->
+    <section class="dashboard-card auth-card">
+
+      <h2>Your Authentication Status</h2>
+
+      <div class="auth-status-list">
+
+        <div class="auth-status-item">
+          <span class="status-icon">✓</span>
+          <p>JWT Token stored in reactive Signal memory</p>
+        </div>
+
+        <div class="auth-status-item">
+          <span class="status-icon">
+            {{ currentUser()?.isVerified ? '✓' : '!' }}
+          </span>
+          <p>
+            {{ currentUser()?.isVerified ? 'Email verified' : 'Email verification pending' }}
+          </p>
+        </div>
+
+        <div class="auth-status-item">
+          <span class="status-icon">✓</span>
+          <p>Protected routes enforced by Auth & Admin Guards</p>
+        </div>
+
+        <div class="auth-status-item">
+          <span class="status-icon">✓</span>
+          <p>Automatic Bearer token attachment via Interceptor</p>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+</div>

@@ -1,0 +1,262 @@
+
+/* GENERAL LAYOUT */
+* {
+  box-sizing: border-box;
+}
+
+.dashboard-page {
+  min-height: 100vh;
+  background: #f8fafc;
+  color: #475569;
+  font-family: Arial, sans-serif;
+}
+
+/* TOP NAVIGATION */
+.dashboard-navbar {
+  min-height: 85px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  padding: 0 2.5%;
+  gap: 35px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.navbar-brand h2 {
+  font-size: 24px;
+  margin: 0;
+  color: #334155;
+  font-weight: 700;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.navbar-links a {
+  color: #475569;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 30px 0;
+  border-bottom: 2px solid transparent;
+  transition: 0.2s;
+}
+
+.navbar-links a:hover,
+.navbar-links a.active {
+  color: #647edb;
+  border-bottom-color: #647edb;
+}
+
+.navbar-user {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 14px;
+  color: #475569;
+}
+
+.logout-btn {
+  background: #e2e8f0;
+  color: #334155;
+  border: none;
+  padding: 13px 27px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.logout-btn:hover {
+  background: #cbd5e1;
+}
+
+/* MAIN CONTENT */
+.dashboard-container {
+  width: 76%;
+  max-width: 1300px;
+  margin: 43px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.dashboard-card {
+  background: #ffffff;
+  border: 1px solid #edf0f2;
+  border-radius: 15px;
+  padding: 40px 36px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+}
+
+/* WELCOME CARD */
+.welcome-card h1 {
+  color: #334155;
+  font-size: 28px;
+  margin: 0 0 22px;
+  font-weight: 700;
+}
+
+.account-details p {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0 0 13px;
+  color: #64748b;
+}
+
+.account-details strong {
+  color: #475569;
+  font-weight: 700;
+}
+
+/* ACTION BUTTONS */
+.welcome-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 18px;
+}
+
+.primary-btn,
+.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: none;
+  border-radius: 9px;
+  padding: 16px 27px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.primary-btn {
+  background: #687ee3;
+  color: #ffffff;
+}
+
+.primary-btn:hover {
+  background: #536bd2;
+}
+
+.secondary-btn {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.secondary-btn:hover {
+  background: #cbd5e1;
+}
+
+/* AUTHENTICATION CARD */
+.auth-card h2 {
+  color: #334155;
+  font-size: 21px;
+  margin: 0 0 34px;
+  font-weight: 700;
+}
+
+/* AUTHENTICATION LIST */
+.auth-status-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.auth-status-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-icon {
+  color: #64748b;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.auth-status-item p {
+  color: #64748b;
+  font-size: 16px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* SESSION MESSAGE */
+.session-message {
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.session-message.session-success {
+  color: #15803d;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1000px) {
+  .dashboard-container {
+    width: 90%;
+  }
+
+  .dashboard-navbar {
+    padding: 0 4%;
+    gap: 22px;
+  }
+}
+
+@media (max-width: 700px) {
+  .dashboard-navbar {
+    flex-wrap: wrap;
+    padding: 18px 5%;
+    gap: 12px;
+  }
+
+  .navbar-links {
+    order: 3;
+    width: 100%;
+    gap: 20px;
+    overflow-x: auto;
+  }
+
+  .navbar-links a {
+    padding: 10px 0;
+    white-space: nowrap;
+  }
+
+  .navbar-user {
+    margin-left: auto;
+    font-size: 12px;
+  }
+
+  .dashboard-container {
+    width: 94%;
+    margin: 25px auto;
+  }
+
+  .dashboard-card {
+    padding: 25px 20px;
+  }
+
+  .welcome-card h1 {
+    font-size: 23px;
+  }
+
+  .welcome-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .primary-btn,
+  .secondary-btn {
+    width: 100%;
+  }
+}

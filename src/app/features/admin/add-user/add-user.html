@@ -1,0 +1,109 @@
+
+<div class="add-user-page">
+
+  <div class="form-header">
+    <div>
+      <h1>Add New User</h1>
+      <p>Create a new account in your system.</p>
+    </div>
+
+    <button class="back-btn" (click)="cancel()">
+      ← Back to Dashboard
+    </button>
+  </div>
+
+  <div class="form-card">
+
+    <h2>User Information</h2>
+    <p class="form-description">
+      Fill in the details below to create a new user account.
+    </p>
+
+    @if (successMessage()) {
+      <div class="success-message">
+        {{ successMessage() }}
+      </div>
+    }
+
+    @if (errorMessage()) {
+      <div class="error-message">
+        {{ errorMessage() }}
+      </div>
+    }
+
+    <form (ngSubmit)="submitForm()">
+
+      <div class="form-group">
+        <label for="name">Full Name *</label>
+        <input
+          id="name"
+          type="text"
+          name="name"
+          [(ngModel)]="form.name"
+          placeholder="Enter full name"
+          minlength="2"
+          maxlength="100"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="form.email"
+          placeholder="Enter email address"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password *</label>
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="form.password"
+          placeholder="At least 8 characters, with a letter and number"
+          minlength="8"
+          maxlength="50"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="age">Age (Optional)</label>
+        <input
+          id="age"
+          type="number"
+          name="age"
+          [(ngModel)]="form.age"
+          placeholder="Enter age"
+          min="13"
+          max="120"
+        />
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="button"
+          class="cancel-btn"
+          (click)="cancel()"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="loading()"
+        >
+          {{ loading() ? 'Creating...' : 'Create User' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

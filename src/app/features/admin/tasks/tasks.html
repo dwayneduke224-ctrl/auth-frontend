@@ -1,0 +1,332 @@
+
+<!-- TOP NAVIGATION -->
+<header class="dashboard-navbar">
+  <div class="navbar-brand">
+    <h2>Dashboard</h2>
+  </div>
+
+  <nav class="navbar-links">
+    <a routerLink="/admin">Overview</a>
+    <a routerLink="/admin/tasks" class="active">Tasks</a>
+    <a routerLink="/admin/users">User Management</a>
+  </nav>
+
+  <div class="navbar-user">
+    @if (currentUser(); as user) {
+      <span>{{ user.name }} · {{ user.role }}</span>
+    }
+
+    <button class="logout-btn" (click)="logout()">
+      Logout
+    </button>
+  </div>
+</header>
+
+<!-- TASK PAGE -->
+<div class="task-page">
+  <div class="task-card">
+
+    <!-- HEADER -->
+    <div class="task-header">
+      <div>
+        <h2>All Tasks</h2>
+        <p class="task-count">
+          {{ totalTasks() }} Total ·
+          {{ pendingTasks() }} Pending ·
+          {{ doneTasks() }} Done ·
+          {{ disabledTasks() }} Disabled
+        </p>
+      </div>
+
+      <div class="header-actions">
+        <button class="new-task-btn"
+          (click)="showTaskForm.set(!showTaskForm())">
+          New Task
+        </button>
+
+        <button
+          class="secondary-btn"
+          (click)="generateTaskSummary()"
+          [disabled]="aiSummaryLoading()">
+          {{
+            aiSummaryLoading()
+              ? 'Generating...'
+              : 'Summarize with AI'
+          }}
+        </button>
+
+        <button class="secondary-btn" (click)="loadTasks(1)">
+          Refresh
+        </button>
+      </div>
+    </div>
+
+    <!-- MESSAGES -->
+    @if (errorMessage()) {
+      <p class="error-message">{{ errorMessage() }}</p>
+    }
+
+    @if (successMessage()) {
+      <p class="success-message">{{ successMessage() }}</p>
+    }
+
+    @if (aiSummaryError()) {
+      <p class="error-message">{{ aiSummaryError() }}</p>
+    }
+
+    <!-- TASK FORM -->
+    @if (showTaskForm()) {
+      <div class="task-form">
+        <h3>
+          {{ editingTaskId() !== null ? 'Edit Task' : 'Create New Task' }}
+        </h3>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Title</label>
+            <input type="text" [(ngModel)]="taskForm.title"
+              placeholder="Enter task title">
+          </div>
+
+          <div class="form-group">
+            <label>Priority</label>
+            <select [(ngModel)]="taskForm.priority">
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Due Date (Optional)</label>
+            <input type="date" [(ngModel)]="taskForm.dueDate">
+          </div>
+
+          <div class="form-group">
+            <label>Assign To</label>
+            <select [(ngModel)]="taskForm.assignee">
+              <option value="">Select Assignee</option>
+              @for (user of users(); track user.id) {
+                <option [value]="user.id">{{ user.name }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Description (Optional)</label>
+          <textarea [(ngModel)]="taskForm.description"
+            placeholder="Add task details..." rows="3"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button class="create-btn"
+            (click)="editingTaskId() !== null ? updateTask() : createTask()"
+            [disabled]="saving()">
+            {{
+              saving()
+                ? (editingTaskId() !== null ? 'Saving...' : 'Creating...')
+                : (editingTaskId() !== null ? 'Save Changes' : 'Create Task')
+            }}
+          </button>
+
+          <button class="cancel-btn" (click)="resetForm()">
+            Cancel
+          </button>
+        </div>
+      </div>
+    }
+
+    <!-- SEARCH AND FILTERS -->
+    <div class="task-filters">
+      <input class="search-input" type="text"
+        placeholder="Search tasks..."
+        [ngModel]="searchTerm()"
+        (ngModelChange)="searchTerm.set($event)">
+
+      <div class="status-tabs">
+        <button [class.active]="selectedFilter() === 'All Tasks'"
+          (click)="selectedFilter.set('All Tasks')">All</button>
+
+        <button [class.active]="selectedFilter() === 'Pending'"
+          (click)="selectedFilter.set('Pending')">Pending</button>
+
+        <button [class.active]="selectedFilter() === 'Done'"
+          (click)="selectedFilter.set('Done')">Done</button>
+      </div>
+
+      <select [ngModel]="selectedPriority()"
+        (ngModelChange)="selectedPriority.set($event)">
+        <option value="All">All Priorities</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+
+      <select [ngModel]="selectedAssignee()"
+        (ngModelChange)="selectedAssignee.set($event)">
+        <option value="All">All Users</option>
+        @for (user of users(); track user.id) {
+          <option [value]="user.id">{{ user.name }}</option>
+        }
+      </select>
+
+      <select [ngModel]="selectedState()"
+        (ngModelChange)="selectedState.set($event)">
+        <option value="All States">All States</option>
+        <option value="Active">Active</option>
+        <option value="Disabled">Disabled</option>
+      </select>
+    </div>
+
+    <!-- TASK TABLE -->
+    @if (loading()) {
+      <div class="empty-state">Loading tasks...</div>
+    } @else if (filteredTasks().length === 0) {
+      <div class="empty-state">
+        No tasks found. Create a new task to get started.
+      </div>
+    } @else {
+      <div class="table-wrapper">
+        <table class="task-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Task</th>
+              <th>Assignee</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Due</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (task of filteredTasks(); track task.id) {
+              <tr>
+                <td>#{{ task.id }}</td>
+
+                <td class="task-title-cell">
+                  <strong>{{ task.title }}</strong>
+                  @if (task.description) {
+                    <small>{{ task.description }}</small>
+                  }
+                </td>
+
+                <td class="assignee-cell">
+                  {{ task.assignee?.name || 'Unassigned' }}
+                  @if (task.assignee?.email) {
+                    <small>{{ task.assignee?.email }}</small>
+                  }
+                </td>
+
+                <td>
+                  <span class="priority-badge"
+                    [ngClass]="'priority-' + task.priority.toLowerCase()">
+                    {{ task.priority }}
+                  </span>
+                </td>
+
+                <td>
+                  <span class="status-badge"
+                    [ngClass]="'status-' + task.status.toLowerCase()">
+                    {{ task.status }}
+                  </span>
+                </td>
+
+                <td>
+                  {{ task.dueDate ? (task.dueDate | date:'yyyy-MM-dd') : '—' }}
+                </td>
+
+                <td>
+                  <div class="table-actions">
+                    @if (task.status === 'Pending') {
+                      <button class="mark-done-btn"
+                        (click)="updateTaskStatus(task, 'Done')">
+                        Mark Done
+                      </button>
+                    }
+
+                    @if (task.status === 'Done') {
+                      <button class="mark-done-btn"
+                        (click)="updateTaskStatus(task, 'Pending')">
+                        Reopen
+                      </button>
+                    }
+
+                    @if (task.status === 'Disabled') {
+                      <button class="enable-btn"
+                        (click)="updateTaskStatus(task, 'Pending')">
+                        Enable
+                      </button>
+                    } @else {
+                      <button class="edit-btn" (click)="startEdit(task)">
+                        Edit
+                      </button>
+
+                      <button class="disable-btn"
+                        (click)="updateTaskStatus(task, 'Disabled')">
+                        Disable
+                      </button>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PAGINATION -->
+      <div class="pagination">
+        <p>Showing {{ tasks().length }} of {{ totalTasks() }} tasks</p>
+
+        <div class="pagination-actions">
+          <button class="pagination-btn"
+            (click)="previousPage()"
+            [disabled]="currentPage() === 1 || loading()">
+            Previous
+          </button>
+
+          <span>Page {{ currentPage() }} of {{ totalPages() }}</span>
+
+          <button class="pagination-btn"
+            (click)="nextPage()"
+            [disabled]="currentPage() >= totalPages() || loading()">
+            Next
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+</div>
+
+<!-- AI SUMMARY DIALOG -->
+@if (showAiSummary()) {
+  <div class="ai-modal-overlay">
+    <div class="ai-modal">
+      <div class="ai-modal-header">
+        <div>
+          <h2>AI Task Summary</h2>
+          <p>Administrative overview generated by Gemini AI</p>
+        </div>
+
+        <button class="ai-close-btn" (click)="closeAiSummary()">
+          &times;
+        </button>
+      </div>
+
+      <div class="ai-modal-content">
+        <div class="ai-summary-text">
+          <div [innerHTML]="formattedAiSummary()"></div>
+        </div>
+      </div>
+
+      <div class="ai-modal-footer">
+        <button class="secondary-btn" (click)="closeAiSummary()">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+}

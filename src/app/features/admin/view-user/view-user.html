@@ -1,0 +1,100 @@
+
+<div class="view-user-page">
+
+  <div class="page-header">
+    <div>
+      <h1>User Details</h1>
+      <p>View registered user information.</p>
+    </div>
+
+    <button class="back-btn" (click)="goBack()">
+      ← Back to Dashboard
+    </button>
+  </div>
+
+  @if (loading()) {
+    <div class="user-card">
+      <p>Loading user details...</p>
+    </div>
+  }
+
+  @if (errorMessage()) {
+    <div class="error-message">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (user(); as selectedUser) {
+    <div class="user-card">
+
+      <div class="profile-header">
+        <div class="avatar">
+          {{ selectedUser.name.charAt(0).toUpperCase() }}
+        </div>
+
+        <div>
+          <h2>{{ selectedUser.name }}</h2>
+          <p>{{ selectedUser.email }}</p>
+        </div>
+      </div>
+
+      <div class="details-grid">
+
+        <div class="detail-item">
+          <label>User ID</label>
+          <strong>{{ selectedUser.id }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Full Name</label>
+          <strong>{{ selectedUser.name }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Email Address</label>
+          <strong>{{ selectedUser.email }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Age</label>
+          <strong>{{ selectedUser.age ?? 'Not provided' }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Role</label>
+          <strong>{{ selectedUser.role }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Account Status</label>
+          <strong>
+            {{ selectedUser.isActive ? 'Active' : 'Inactive' }}
+          </strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Date Created</label>
+          <strong>
+            {{ selectedUser.createdAt | date:'medium' }}
+          </strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Last Updated</label>
+          <strong>
+            {{ selectedUser.updatedAt | date:'medium' }}
+          </strong>
+        </div>
+
+      </div>
+
+      <div class="card-actions">
+        <button class="back-btn" (click)="goBack()">
+          Back
+        </button>
+      </div>
+
+    </div>
+  }
+
+</div>
