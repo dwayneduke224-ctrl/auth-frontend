@@ -11,6 +11,7 @@ export interface User {
   name: string;
   email: string;
   age?: number;
+  gender?: 'Male' | 'Female' | null;
   role: 'Admin' | 'User';
   isActive: boolean;
   isVerified?: boolean;
@@ -28,6 +29,7 @@ export interface RegisterRequest {
   email: string;
   password: string;
   age?: number;
+  gender: 'Male' | 'Female';
 }
 
 export interface AuthResponse {

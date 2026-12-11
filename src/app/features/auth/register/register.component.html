@@ -46,6 +46,18 @@
                 </div>
 
                 <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" formControlName="gender">
+                        <option value="" disabled>Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                    @if (f.gender.touched && f.gender.invalid) {
+                        <small class="error-message">Please select your gender</small>
+                    }
+                </div>
+
+                <div class="form-group">
                     <label for="email">Email</label>
                     <input
                         type="email"

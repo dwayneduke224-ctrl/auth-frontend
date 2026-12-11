@@ -24,7 +24,6 @@ import { AuthService } from '../../../core/services/auth.service';
   imports: [CommonModule, FormsModule, RouterLink],
   template: `
     <div class="users-page">
-
       <header class="navbar">
         <div class="navbar-brand">
           <h2>User Management</h2>
@@ -40,20 +39,15 @@ import { AuthService } from '../../../core/services/auth.service';
           @if (currentUser(); as user) {
             <span>{{ user.name }} · {{ user.role }}</span>
           }
-
-          <button class="logout-btn" (click)="logout()">
-            Logout
-          </button>
+          <button class="logout-btn" (click)="logout()">Logout</button>
         </div>
       </header>
 
       <main class="main-content">
         <section class="users-card">
-
           <div class="card-header">
             <div>
               <h2>Directory &amp; Role Controls</h2>
-
               <p class="summary">
                 {{ users().length }} total ·
                 {{ adminCount() }} Admin ·
@@ -66,39 +60,29 @@ import { AuthService } from '../../../core/services/auth.service';
                 {{ showAddForm() ? 'Close Form' : 'Add User' }}
               </button>
 
-              <button
-                class="refresh-btn"
-                (click)="loadUsers()"
-                [disabled]="loading()">
+              <button class="refresh-btn" (click)="loadUsers()" [disabled]="loading()">
                 {{ loading() ? 'Refreshing...' : 'Refresh List' }}
               </button>
             </div>
           </div>
 
           @if (successMessage()) {
-            <div class="success-message">
-              {{ successMessage() }}
-            </div>
+            <div class="success-message">{{ successMessage() }}</div>
           }
 
           @if (errorMessage()) {
-            <div class="error-message">
-              {{ errorMessage() }}
-            </div>
+            <div class="error-message">{{ errorMessage() }}</div>
           }
 
           @if (showAddForm()) {
             <div class="create-panel">
-
               <h3>Create New User</h3>
-
               <p class="form-description">
                 New users added here are automatically verified and ready to sign in.
               </p>
 
               <form (ngSubmit)="createUser()">
                 <div class="form-grid">
-
                   <div class="form-group">
                     <label>Full Name</label>
                     <input
@@ -134,9 +118,7 @@ import { AuthService } from '../../../core/services/auth.service';
 
                   <div class="form-group">
                     <label>Role</label>
-                    <select
-                      name="role"
-                      [(ngModel)]="newUser.role">
+                    <select name="role" [(ngModel)]="newUser.role">
                       <option value="User">User</option>
                       <option value="Admin">Admin</option>
                     </select>
@@ -153,20 +135,22 @@ import { AuthService } from '../../../core/services/auth.service';
                       max="120">
                   </div>
 
+                  <div class="form-group">
+                    <label>Gender</label>
+                    <select name="gender" [(ngModel)]="newUser.gender" required>
+                      <option value="" disabled>Select Gender</option>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                    </select>
+                  </div>
                 </div>
 
                 <div class="form-actions">
-                  <button
-                    type="submit"
-                    class="create-btn"
-                    [disabled]="creating()">
+                  <button type="submit" class="create-btn" [disabled]="creating()">
                     {{ creating() ? 'Creating...' : 'Create User' }}
                   </button>
 
-                  <button
-                    type="button"
-                    class="cancel-btn"
-                    (click)="toggleAddForm()">
+                  <button type="button" class="cancel-btn" (click)="toggleAddForm()">
                     Cancel
                   </button>
                 </div>
@@ -175,7 +159,6 @@ import { AuthService } from '../../../core/services/auth.service';
           }
 
           <div class="directory-toolbar">
-
             <div class="search-section">
               <input
                 type="text"
@@ -187,29 +170,20 @@ import { AuthService } from '../../../core/services/auth.service';
             <div class="filter-buttons">
               <button
                 [class.selected]="activeFilter() === 'All'"
-                (click)="activeFilter.set('All')">
-                All
-              </button>
+                (click)="activeFilter.set('All')">All</button>
 
               <button
                 [class.selected]="activeFilter() === 'Admins'"
-                (click)="activeFilter.set('Admins')">
-                Admins
-              </button>
+                (click)="activeFilter.set('Admins')">Admins</button>
 
               <button
                 [class.selected]="activeFilter() === 'Users'"
-                (click)="activeFilter.set('Users')">
-                Users
-              </button>
+                (click)="activeFilter.set('Users')">Users</button>
 
               <button
                 [class.selected]="activeFilter() === 'Disabled'"
-                (click)="activeFilter.set('Disabled')">
-                Disabled
-              </button>
+                (click)="activeFilter.set('Disabled')">Disabled</button>
             </div>
-
           </div>
 
           <div class="table-container">
@@ -220,6 +194,7 @@ import { AuthService } from '../../../core/services/auth.service';
                   <th>User</th>
                   <th>Status</th>
                   <th>Role</th>
+                  <th>Gender</th>
                   <th>Joined</th>
                   <th>Action</th>
                 </tr>
@@ -228,22 +203,16 @@ import { AuthService } from '../../../core/services/auth.service';
               <tbody>
                 @for (user of filteredUsers(); track user.id) {
                   <tr>
-                    <td class="user-id">
-                      #{{ user.id }}
-                    </td>
+                    <td class="user-id">#{{ user.id }}</td>
 
                     <td>
                       <div class="user-name">
                         {{ user.name }}
-
                         @if (isCurrentUser(user)) {
                           <span class="you-label">(You)</span>
                         }
                       </div>
-
-                      <div class="user-email">
-                        {{ user.email }}
-                      </div>
+                      <div class="user-email">{{ user.email }}</div>
                     </td>
 
                     <td>
@@ -262,11 +231,12 @@ import { AuthService } from '../../../core/services/auth.service';
                         [ngModel]="user.role"
                         (ngModelChange)="changeRole(user, $event)"
                         [disabled]="isCurrentUser(user) || updatingUserId() === user.id">
-
                         <option value="Admin">Admin</option>
                         <option value="User">User</option>
                       </select>
                     </td>
+
+                    <td>{{ user.gender || 'Not specified' }}</td>
 
                     <td class="joined-date">
                       {{ user.createdAt | date:'MMM d, y' }}
@@ -281,7 +251,6 @@ import { AuthService } from '../../../core/services/auth.service';
                           [class.enable-action]="!user.isActive"
                           (click)="toggleStatus(user)"
                           [disabled]="updatingUserId() === user.id">
-
                           @if (updatingUserId() === user.id) {
                             Updating...
                           } @else {
@@ -295,30 +264,23 @@ import { AuthService } from '../../../core/services/auth.service';
 
                 @if (filteredUsers().length === 0 && !loading()) {
                   <tr>
-                    <td colspan="6" class="empty-message">
-                      No users found.
-                    </td>
+                    <td colspan="7" class="empty-message">No users found.</td>
                   </tr>
                 }
               </tbody>
             </table>
 
             @if (loading()) {
-              <div class="loading-message">
-                Loading users...
-              </div>
+              <div class="loading-message">Loading users...</div>
             }
           </div>
-
         </section>
       </main>
     </div>
   `,
 
   styles: [`
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     .users-page {
       min-height: 100vh;
@@ -327,7 +289,6 @@ import { AuthService } from '../../../core/services/auth.service';
       font-family: Arial, sans-serif;
     }
 
-    /* NAVBAR */
     .navbar {
       min-height: 72px;
       background: #111111;
@@ -366,13 +327,9 @@ import { AuthService } from '../../../core/services/auth.service';
     }
 
     .navbar-links a:hover,
-    .navbar-links a.active {
-      color: #ef4444;
-    }
+    .navbar-links a.active { color: #ef4444; }
 
-    .navbar-links a.active {
-      border-bottom-color: #dc2626;
-    }
+    .navbar-links a.active { border-bottom-color: #dc2626; }
 
     .navbar-user {
       display: flex;
@@ -394,11 +351,8 @@ import { AuthService } from '../../../core/services/auth.service';
       color: #ffffff;
     }
 
-    .logout-btn:hover {
-      background: #b91c1c;
-    }
+    .logout-btn:hover { background: #b91c1c; }
 
-    /* MAIN */
     .main-content {
       max-width: 1100px;
       margin: 0 auto;
@@ -434,10 +388,7 @@ import { AuthService } from '../../../core/services/auth.service';
       color: #737373;
     }
 
-    .header-actions {
-      display: flex;
-      gap: 10px;
-    }
+    .header-actions { display: flex; gap: 10px; }
 
     .header-actions button,
     .form-actions button {
@@ -449,30 +400,15 @@ import { AuthService } from '../../../core/services/auth.service';
       cursor: pointer;
     }
 
-    .add-btn,
-    .create-btn {
-      background: #dc2626;
-      color: white;
-    }
+    .add-btn, .create-btn { background: #dc2626; color: white; }
 
-    .add-btn:hover,
-    .create-btn:hover {
-      background: #b91c1c;
-    }
+    .add-btn:hover, .create-btn:hover { background: #b91c1c; }
 
-    .refresh-btn {
-      background: #e5e5e5;
-      color: #262626;
-    }
+    .refresh-btn { background: #e5e5e5; color: #262626; }
 
-    button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    /* MESSAGES */
-    .success-message,
-    .error-message {
+    .success-message, .error-message {
       padding: 12px 15px;
       border-radius: 6px;
       margin-bottom: 18px;
@@ -491,7 +427,6 @@ import { AuthService } from '../../../core/services/auth.service';
       border: 1px solid #fecaca;
     }
 
-    /* CREATE FORM */
     .create-panel {
       background: #fafafa;
       border: 1px solid #e5e5e5;
@@ -518,11 +453,7 @@ import { AuthService } from '../../../core/services/auth.service';
       gap: 15px;
     }
 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
 
     .form-group label {
       font-size: 12px;
@@ -530,8 +461,7 @@ import { AuthService } from '../../../core/services/auth.service';
       color: #404040;
     }
 
-    .form-group input,
-    .form-group select {
+    .form-group input, .form-group select {
       width: 100%;
       min-width: 0;
       padding: 10px;
@@ -550,18 +480,10 @@ import { AuthService } from '../../../core/services/auth.service';
       box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.1);
     }
 
-    .form-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 20px;
-    }
+    .form-actions { display: flex; gap: 10px; margin-top: 20px; }
 
-    .cancel-btn {
-      background: #e5e5e5;
-      color: #262626;
-    }
+    .cancel-btn { background: #e5e5e5; color: #262626; }
 
-    /* SEARCH AND FILTERS */
     .directory-toolbar {
       display: flex;
       align-items: center;
@@ -570,11 +492,7 @@ import { AuthService } from '../../../core/services/auth.service';
       margin-bottom: 18px;
     }
 
-    .search-section {
-      flex: 1;
-      min-width: 180px;
-      margin-bottom: 0;
-    }
+    .search-section { flex: 1; min-width: 180px; margin-bottom: 0; }
 
     .search-section input {
       width: 100%;
@@ -605,9 +523,7 @@ import { AuthService } from '../../../core/services/auth.service';
       font-weight: 600;
     }
 
-    .filter-buttons button:hover {
-      background: #fafafa;
-    }
+    .filter-buttons button:hover { background: #fafafa; }
 
     .filter-buttons button.selected {
       background: #fee2e2;
@@ -615,11 +531,7 @@ import { AuthService } from '../../../core/services/auth.service';
       color: #b91c1c;
     }
 
-    /* TABLE */
-    .table-container {
-      width: 100%;
-      overflow-x: auto;
-    }
+    .table-container { width: 100%; overflow-x: auto; }
 
     table {
       width: 100%;
@@ -628,9 +540,7 @@ import { AuthService } from '../../../core/services/auth.service';
       white-space: nowrap;
     }
 
-    thead {
-      background: #f5f5f5;
-    }
+    thead { background: #f5f5f5; }
 
     th {
       color: #525252;
@@ -649,13 +559,8 @@ import { AuthService } from '../../../core/services/auth.service';
       color: #404040;
     }
 
-    tbody tr:hover {
-      background: #fafafa;
-    }
-
-    .user-id {
-      color: #737373;
-    }
+    tbody tr:hover { background: #fafafa; }
+    .user-id { color: #737373; }
 
     .user-name {
       font-weight: 700;
@@ -669,10 +574,7 @@ import { AuthService } from '../../../core/services/auth.service';
       margin-left: 3px;
     }
 
-    .user-email {
-      color: #737373;
-      font-size: 12px;
-    }
+    .user-email { color: #737373; font-size: 12px; }
 
     .status {
       display: inline-block;
@@ -682,20 +584,9 @@ import { AuthService } from '../../../core/services/auth.service';
       font-weight: 600;
     }
 
-    .status.active {
-      background: #ecfdf5;
-      color: #047857;
-    }
-
-    .status.disabled {
-      background: #fef2f2;
-      color: #b91c1c;
-    }
-
-    .status.pending {
-      background: #fffbeb;
-      color: #b45309;
-    }
+    .status.active { background: #ecfdf5; color: #047857; }
+    .status.disabled { background: #fef2f2; color: #b91c1c; }
+    .status.pending { background: #fffbeb; color: #b45309; }
 
     .role-select {
       padding: 7px 9px;
@@ -706,15 +597,9 @@ import { AuthService } from '../../../core/services/auth.service';
       font-size: 12px;
     }
 
-    .role-select:disabled {
-      background: #f5f5f5;
-      cursor: not-allowed;
-    }
+    .role-select:disabled { background: #f5f5f5; cursor: not-allowed; }
 
-    .joined-date {
-      color: #737373;
-      font-size: 12px;
-    }
+    .joined-date { color: #737373; font-size: 12px; }
 
     .protected-label {
       color: #737373;
@@ -738,21 +623,15 @@ import { AuthService } from '../../../core/services/auth.service';
       color: #047857;
     }
 
-    .empty-message,
-    .loading-message {
+    .empty-message, .loading-message {
       text-align: center;
       padding: 25px;
       color: #737373;
       font-size: 13px;
     }
 
-    /* TABLET */
     @media (max-width: 850px) {
-      .navbar {
-        flex-wrap: wrap;
-        padding: 15px 20px;
-        gap: 12px;
-      }
+      .navbar { flex-wrap: wrap; padding: 15px 20px; gap: 12px; }
 
       .navbar-links {
         order: 3;
@@ -761,55 +640,27 @@ import { AuthService } from '../../../core/services/auth.service';
         gap: 20px;
       }
 
-      .navbar-links a {
-        height: 45px;
-      }
+      .navbar-links a { height: 45px; }
+      .navbar-user { margin-left: auto; }
 
-      .navbar-user {
-        margin-left: auto;
-      }
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-      .form-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .directory-toolbar {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
-      .filter-buttons {
-        justify-content: flex-start;
-      }
+      .directory-toolbar { align-items: stretch; flex-direction: column; }
+      .filter-buttons { justify-content: flex-start; }
     }
 
-    /* MOBILE */
     @media (max-width: 550px) {
-      .main-content {
-        padding: 20px 10px;
-      }
+      .main-content { padding: 20px 10px; }
+      .users-card { padding: 15px; }
 
-      .users-card {
-        padding: 15px;
-      }
+      .card-header { align-items: flex-start; flex-direction: column; }
+      .header-actions { width: 100%; }
 
-      .card-header {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .header-actions {
-        width: 100%;
-      }
-
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
+      .form-grid { grid-template-columns: 1fr; }
     }
   `]
 })
 export class Users implements OnInit {
-
   private userService = inject(UserService);
   private authService = inject(AuthService);
 
@@ -833,12 +684,14 @@ export class Users implements OnInit {
     password: string;
     role: 'Admin' | 'User';
     age: number | null;
+    gender: 'Male' | 'Female' | '';
   } = {
     name: '',
     email: '',
     password: '',
     role: 'User',
-    age: null
+    age: null,
+    gender: ''
   };
 
   adminCount = computed(() =>
@@ -883,16 +736,13 @@ export class Users implements OnInit {
       },
       error: error => {
         this.loading.set(false);
-        this.errorMessage.set(
-          error.error?.message || 'Unable to load users.'
-        );
+        this.errorMessage.set(error.error?.message || 'Unable to load users.');
       }
     });
   }
 
   isCurrentUser(user: AdminUser): boolean {
     const current = this.currentUser();
-
     return !!current && String(current.id) === String(user.id);
   }
 
@@ -906,7 +756,8 @@ export class Users implements OnInit {
     if (
       !this.newUser.name.trim() ||
       !this.newUser.email.trim() ||
-      !this.newUser.password
+      !this.newUser.password ||
+      !this.newUser.gender
     ) {
       this.errorMessage.set('Please complete all required fields.');
       return;
@@ -916,7 +767,8 @@ export class Users implements OnInit {
       name: this.newUser.name.trim(),
       email: this.newUser.email.trim(),
       password: this.newUser.password,
-      role: this.newUser.role
+      role: this.newUser.role,
+      gender: this.newUser.gender as 'Male' | 'Female'
     };
 
     if (this.newUser.age !== null) {
@@ -940,7 +792,8 @@ export class Users implements OnInit {
           email: '',
           password: '',
           role: 'User',
-          age: null
+          age: null,
+          gender: ''
         };
 
         this.successMessage.set(
@@ -951,17 +804,13 @@ export class Users implements OnInit {
       },
       error: error => {
         this.creating.set(false);
-        this.errorMessage.set(
-          error.error?.message || 'Unable to create user.'
-        );
+        this.errorMessage.set(error.error?.message || 'Unable to create user.');
       }
     });
   }
 
   changeRole(user: AdminUser, role: 'Admin' | 'User'): void {
-    if (this.isCurrentUser(user) || user.role === role) {
-      return;
-    }
+    if (this.isCurrentUser(user) || user.role === role) return;
 
     const previousRole = user.role;
     this.updatingUserId.set(user.id);
@@ -971,38 +820,29 @@ export class Users implements OnInit {
     this.userService.updateUser(user.id, { role }).subscribe({
       next: response => {
         this.users.update(list =>
-          list.map(item =>
-            item.id === user.id ? response.data : item
-          )
+          list.map(item => item.id === user.id ? response.data : item)
         );
 
         this.updatingUserId.set(null);
-        this.successMessage.set(
-          `${user.name}'s role changed to ${role}.`
-        );
+        this.successMessage.set(`${user.name}'s role changed to ${role}.`);
       },
       error: error => {
         this.updatingUserId.set(null);
         this.users.update(list =>
-          list.map(item =>
-            item.id === user.id
-              ? { ...item, role: previousRole }
-              : item
+          list.map(item => item.id === user.id
+            ? { ...item, role: previousRole }
+            : item
           )
         );
 
-        this.errorMessage.set(
-          error.error?.message || 'Unable to update user role.'
-        );
+        this.errorMessage.set(error.error?.message || 'Unable to update user role.');
         this.loadUsers();
       }
     });
   }
 
   toggleStatus(user: AdminUser): void {
-    if (this.isCurrentUser(user)) {
-      return;
-    }
+    if (this.isCurrentUser(user)) return;
 
     const newStatus = !user.isActive;
 
@@ -1015,9 +855,7 @@ export class Users implements OnInit {
     }).subscribe({
       next: response => {
         this.users.update(list =>
-          list.map(item =>
-            item.id === user.id ? response.data : item
-          )
+          list.map(item => item.id === user.id ? response.data : item)
         );
 
         this.updatingUserId.set(null);
@@ -1027,9 +865,7 @@ export class Users implements OnInit {
       },
       error: error => {
         this.updatingUserId.set(null);
-        this.errorMessage.set(
-          error.error?.message || 'Unable to update user status.'
-        );
+        this.errorMessage.set(error.error?.message || 'Unable to update user status.');
         this.loadUsers();
       }
     });

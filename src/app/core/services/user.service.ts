@@ -9,6 +9,7 @@ export interface AdminUser {
   name: string;
   email: string;
   role: 'Admin' | 'User';
+  gender?: 'Male' | 'Female' | null;
   isActive: boolean;
   isVerified: boolean;
   age?: number;
@@ -39,6 +40,7 @@ export interface CreateUserData {
   email: string;
   password: string;
   age?: number;
+  gender?: 'Male' | 'Female';
   role: 'Admin' | 'User';
 }
 
@@ -46,6 +48,7 @@ export interface UpdateUserData {
   name?: string;
   email?: string;
   age?: number;
+  gender?: 'Male' | 'Female' | null;
   isActive?: boolean;
   role?: 'Admin' | 'User';
 }
@@ -57,7 +60,6 @@ export class UserService {
   private http = inject(HttpClient);
   private apiUrl = `${environment.apiUrl}/users`;
 
-  // GET ALL USERS
   getUsers(page = 1, limit = 10): Observable<UsersResponse> {
     const params = new HttpParams()
       .set('page', page)
@@ -66,17 +68,14 @@ export class UserService {
     return this.http.get<UsersResponse>(this.apiUrl, { params });
   }
 
-  // GET USER BY ID
   getUserById(id: number): Observable<UserResponse> {
     return this.http.get<UserResponse>(`${this.apiUrl}/${id}`);
   }
 
-  // CREATE USER
   createUser(userData: CreateUserData): Observable<UserResponse> {
     return this.http.post<UserResponse>(this.apiUrl, userData);
   }
 
-  // UPDATE USER
   updateUser(id: number, userData: UpdateUserData): Observable<UserResponse> {
     return this.http.put<UserResponse>(
       `${this.apiUrl}/${id}`,
@@ -84,7 +83,6 @@ export class UserService {
     );
   }
 
-  // DELETE USER
   deleteUser(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
