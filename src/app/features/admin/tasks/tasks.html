@@ -1,4 +1,4 @@
-
+```html
 <!-- TOP NAVIGATION -->
 <header class="dashboard-navbar">
   <div class="navbar-brand">
@@ -155,7 +155,9 @@
           (click)="selectedFilter.set('Done')">Done</button>
       </div>
 
-      <select [ngModel]="selectedPriority()"
+      <!-- PRIORITY FILTER -->
+      <select class="filter-select"
+        [ngModel]="selectedPriority()"
         (ngModelChange)="selectedPriority.set($event)">
         <option value="All">All Priorities</option>
         <option value="High">High</option>
@@ -163,7 +165,9 @@
         <option value="Low">Low</option>
       </select>
 
-      <select [ngModel]="selectedAssignee()"
+      <!-- USER FILTER -->
+      <select class="filter-select"
+        [ngModel]="selectedAssignee()"
         (ngModelChange)="selectedAssignee.set($event)">
         <option value="All">All Users</option>
         @for (user of users(); track user.id) {
@@ -171,7 +175,9 @@
         }
       </select>
 
-      <select [ngModel]="selectedState()"
+      <!-- STATE FILTER -->
+      <select class="filter-select"
+        [ngModel]="selectedState()"
         (ngModelChange)="selectedState.set($event)">
         <option value="All States">All States</option>
         <option value="Active">Active</option>
@@ -330,3 +336,4 @@
     </div>
   </div>
 }
+```

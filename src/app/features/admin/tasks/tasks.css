@@ -204,6 +204,7 @@
   border-color: #dc2626;
   box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.1);
 }
+
 /* FILTERS */
 .task-filters {
   margin-bottom: 20px;
@@ -220,20 +221,21 @@
 }
 
 /* FILTER DROPDOWNS - COLORS ONLY */
-.task-filters select {
-  background-color: #ffffff;
-  color: #262626;
-  border-color: #d4d4d4;
+.task-filters select.filter-select {
+  background-color: #ffffff !important;
+  color: #262626 !important;
+  border: 1px solid #dc2626 !important;
 }
 
-.task-filters select:focus {
-  border-color: #dc2626;
-  outline-color: #dc2626;
-}
-
-.task-filters select option {
+.task-filters select.filter-select option {
   background-color: #ffffff;
   color: #262626;
+}
+
+.task-filters select.filter-select:focus {
+  border-color: #b91c1c !important;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.15);
 }
 
 .status-tabs {
