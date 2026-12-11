@@ -25,7 +25,6 @@ import { AuthService } from '../../../core/services/auth.service';
   template: `
     <div class="users-page">
 
-      <!-- NAVBAR -->
       <header class="navbar">
         <div class="navbar-brand">
           <h2>User Management</h2>
@@ -48,12 +47,9 @@ import { AuthService } from '../../../core/services/auth.service';
         </div>
       </header>
 
-      <!-- MAIN CONTENT -->
       <main class="main-content">
-
         <section class="users-card">
 
-          <!-- CARD HEADER -->
           <div class="card-header">
             <div>
               <h2>Directory &amp; Role Controls</h2>
@@ -66,9 +62,7 @@ import { AuthService } from '../../../core/services/auth.service';
             </div>
 
             <div class="header-actions">
-              <button
-                class="add-btn"
-                (click)="toggleAddForm()">
+              <button class="add-btn" (click)="toggleAddForm()">
                 {{ showAddForm() ? 'Close Form' : 'Add User' }}
               </button>
 
@@ -81,21 +75,18 @@ import { AuthService } from '../../../core/services/auth.service';
             </div>
           </div>
 
-          <!-- SUCCESS MESSAGE -->
           @if (successMessage()) {
             <div class="success-message">
               {{ successMessage() }}
             </div>
           }
 
-          <!-- ERROR MESSAGE -->
           @if (errorMessage()) {
             <div class="error-message">
               {{ errorMessage() }}
             </div>
           }
 
-          <!-- CREATE USER FORM -->
           @if (showAddForm()) {
             <div class="create-panel">
 
@@ -106,7 +97,6 @@ import { AuthService } from '../../../core/services/auth.service';
               </p>
 
               <form (ngSubmit)="createUser()">
-
                 <div class="form-grid">
 
                   <div class="form-group">
@@ -180,12 +170,10 @@ import { AuthService } from '../../../core/services/auth.service';
                     Cancel
                   </button>
                 </div>
-
               </form>
             </div>
           }
 
-          <!-- SEARCH AND FILTERS -->
           <div class="directory-toolbar">
 
             <div class="search-section">
@@ -197,7 +185,6 @@ import { AuthService } from '../../../core/services/auth.service';
             </div>
 
             <div class="filter-buttons">
-
               <button
                 [class.selected]="activeFilter() === 'All'"
                 (click)="activeFilter.set('All')">
@@ -221,14 +208,11 @@ import { AuthService } from '../../../core/services/auth.service';
                 (click)="activeFilter.set('Disabled')">
                 Disabled
               </button>
-
             </div>
 
           </div>
 
-          <!-- USERS TABLE -->
           <div class="table-container">
-
             <table>
               <thead>
                 <tr>
@@ -242,10 +226,8 @@ import { AuthService } from '../../../core/services/auth.service';
               </thead>
 
               <tbody>
-
                 @for (user of filteredUsers(); track user.id) {
                   <tr>
-
                     <td class="user-id">
                       #{{ user.id }}
                     </td>
@@ -266,17 +248,11 @@ import { AuthService } from '../../../core/services/auth.service';
 
                     <td>
                       @if (!user.isActive) {
-                        <span class="status disabled">
-                          Disabled
-                        </span>
+                        <span class="status disabled">Disabled</span>
                       } @else if (user.isVerified) {
-                        <span class="status active">
-                          Verified · Active
-                        </span>
+                        <span class="status active">Verified · Active</span>
                       } @else {
-                        <span class="status pending">
-                          Unverified · Active
-                        </span>
+                        <span class="status pending">Unverified · Active</span>
                       }
                     </td>
 
@@ -289,7 +265,6 @@ import { AuthService } from '../../../core/services/auth.service';
 
                         <option value="Admin">Admin</option>
                         <option value="User">User</option>
-
                       </select>
                     </td>
 
@@ -299,9 +274,7 @@ import { AuthService } from '../../../core/services/auth.service';
 
                     <td>
                       @if (isCurrentUser(user)) {
-                        <span class="protected-label">
-                          Protected
-                        </span>
+                        <span class="protected-label">Protected</span>
                       } @else {
                         <button
                           class="status-action"
@@ -314,11 +287,9 @@ import { AuthService } from '../../../core/services/auth.service';
                           } @else {
                             {{ user.isActive ? 'Disable' : 'Enable' }}
                           }
-
                         </button>
                       }
                     </td>
-
                   </tr>
                 }
 
@@ -329,7 +300,6 @@ import { AuthService } from '../../../core/services/auth.service';
                     </td>
                   </tr>
                 }
-
               </tbody>
             </table>
 
@@ -338,11 +308,9 @@ import { AuthService } from '../../../core/services/auth.service';
                 Loading users...
               </div>
             }
-
           </div>
 
         </section>
-
       </main>
     </div>
   `,
@@ -354,16 +322,16 @@ import { AuthService } from '../../../core/services/auth.service';
 
     .users-page {
       min-height: 100vh;
-      background: #f8fafc;
-      color: #1e293b;
+      background: #f5f5f5;
+      color: #262626;
       font-family: Arial, sans-serif;
     }
 
     /* NAVBAR */
     .navbar {
       min-height: 72px;
-      background: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
+      background: #111111;
+      border-bottom: 1px solid #262626;
       display: flex;
       align-items: center;
       justify-content: flex-start;
@@ -376,6 +344,7 @@ import { AuthService } from '../../../core/services/auth.service';
       margin: 0;
       font-weight: 700;
       white-space: nowrap;
+      color: #ffffff;
     }
 
     .navbar-links {
@@ -390,7 +359,7 @@ import { AuthService } from '../../../core/services/auth.service';
       display: flex;
       align-items: center;
       text-decoration: none;
-      color: #64748b;
+      color: #d4d4d4;
       font-size: 14px;
       font-weight: 500;
       border-bottom: 3px solid transparent;
@@ -398,11 +367,11 @@ import { AuthService } from '../../../core/services/auth.service';
 
     .navbar-links a:hover,
     .navbar-links a.active {
-      color: #2563eb;
+      color: #ef4444;
     }
 
     .navbar-links a.active {
-      border-bottom-color: #2563eb;
+      border-bottom-color: #dc2626;
     }
 
     .navbar-user {
@@ -412,20 +381,21 @@ import { AuthService } from '../../../core/services/auth.service';
       font-size: 13px;
       white-space: nowrap;
       margin-left: auto;
+      color: #e5e5e5;
     }
 
     .logout-btn {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
+      background: #dc2626;
+      border: 1px solid #dc2626;
       border-radius: 6px;
       padding: 9px 15px;
       cursor: pointer;
       font-weight: 600;
-      color: #334155;
+      color: #ffffff;
     }
 
     .logout-btn:hover {
-      background: #f1f5f9;
+      background: #b91c1c;
     }
 
     /* MAIN */
@@ -437,7 +407,7 @@ import { AuthService } from '../../../core/services/auth.service';
 
     .users-card {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e5e5e5;
       border-radius: 12px;
       padding: 25px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
@@ -455,12 +425,13 @@ import { AuthService } from '../../../core/services/auth.service';
       font-size: 20px;
       margin: 0 0 8px;
       font-weight: 700;
+      color: #171717;
     }
 
     .summary {
       margin: 0;
       font-size: 13px;
-      color: #64748b;
+      color: #737373;
     }
 
     .header-actions {
@@ -480,18 +451,18 @@ import { AuthService } from '../../../core/services/auth.service';
 
     .add-btn,
     .create-btn {
-      background: #4f46e5;
+      background: #dc2626;
       color: white;
     }
 
     .add-btn:hover,
     .create-btn:hover {
-      background: #4338ca;
+      background: #b91c1c;
     }
 
     .refresh-btn {
-      background: #f1f5f9;
-      color: #334155;
+      background: #e5e5e5;
+      color: #262626;
     }
 
     button:disabled {
@@ -522,8 +493,8 @@ import { AuthService } from '../../../core/services/auth.service';
 
     /* CREATE FORM */
     .create-panel {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #fafafa;
+      border: 1px solid #e5e5e5;
       border-radius: 8px;
       padding: 20px;
       margin-bottom: 22px;
@@ -532,10 +503,11 @@ import { AuthService } from '../../../core/services/auth.service';
     .create-panel h3 {
       font-size: 16px;
       margin: 0 0 7px;
+      color: #171717;
     }
 
     .form-description {
-      color: #64748b;
+      color: #737373;
       font-size: 12px;
       margin: 0 0 20px;
     }
@@ -555,7 +527,7 @@ import { AuthService } from '../../../core/services/auth.service';
     .form-group label {
       font-size: 12px;
       font-weight: 600;
-      color: #475569;
+      color: #404040;
     }
 
     .form-group input,
@@ -563,17 +535,19 @@ import { AuthService } from '../../../core/services/auth.service';
       width: 100%;
       min-width: 0;
       padding: 10px;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #d4d4d4;
       border-radius: 6px;
       background: #ffffff;
       font-size: 13px;
       outline: none;
+      color: #262626;
     }
 
     .form-group input:focus,
     .form-group select:focus,
     .search-section input:focus {
-      border-color: #6366f1;
+      border-color: #dc2626;
+      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.1);
     }
 
     .form-actions {
@@ -583,8 +557,8 @@ import { AuthService } from '../../../core/services/auth.service';
     }
 
     .cancel-btn {
-      background: #e2e8f0;
-      color: #334155;
+      background: #e5e5e5;
+      color: #262626;
     }
 
     /* SEARCH AND FILTERS */
@@ -605,7 +579,7 @@ import { AuthService } from '../../../core/services/auth.service';
     .search-section input {
       width: 100%;
       padding: 11px 13px;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #d4d4d4;
       border-radius: 6px;
       outline: none;
       font-size: 13px;
@@ -621,9 +595,9 @@ import { AuthService } from '../../../core/services/auth.service';
     }
 
     .filter-buttons button {
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e5e5e5;
       background: #ffffff;
-      color: #64748b;
+      color: #525252;
       padding: 8px 15px;
       border-radius: 6px;
       cursor: pointer;
@@ -632,13 +606,13 @@ import { AuthService } from '../../../core/services/auth.service';
     }
 
     .filter-buttons button:hover {
-      background: #f8fafc;
+      background: #fafafa;
     }
 
     .filter-buttons button.selected {
-      background: #eef2ff;
-      border-color: #c7d2fe;
-      color: #4338ca;
+      background: #fee2e2;
+      border-color: #fecaca;
+      color: #b91c1c;
     }
 
     /* TABLE */
@@ -655,23 +629,24 @@ import { AuthService } from '../../../core/services/auth.service';
     }
 
     thead {
-      background: #f8fafc;
+      background: #f5f5f5;
     }
 
     th {
-      color: #64748b;
+      color: #525252;
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       padding: 13px 12px;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e5e5e5;
     }
 
     td {
       padding: 15px 12px;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f0f0f0;
       font-size: 13px;
       vertical-align: middle;
+      color: #404040;
     }
 
     tbody tr:hover {
@@ -679,23 +654,23 @@ import { AuthService } from '../../../core/services/auth.service';
     }
 
     .user-id {
-      color: #64748b;
+      color: #737373;
     }
 
     .user-name {
       font-weight: 700;
-      color: #1e293b;
+      color: #171717;
       margin-bottom: 5px;
     }
 
     .you-label {
-      color: #64748b;
+      color: #737373;
       font-weight: 400;
       margin-left: 3px;
     }
 
     .user-email {
-      color: #64748b;
+      color: #737373;
       font-size: 12px;
     }
 
@@ -724,25 +699,25 @@ import { AuthService } from '../../../core/services/auth.service';
 
     .role-select {
       padding: 7px 9px;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #d4d4d4;
       border-radius: 5px;
       background: #ffffff;
-      color: #334155;
+      color: #262626;
       font-size: 12px;
     }
 
     .role-select:disabled {
-      background: #f1f5f9;
+      background: #f5f5f5;
       cursor: not-allowed;
     }
 
     .joined-date {
-      color: #64748b;
+      color: #737373;
       font-size: 12px;
     }
 
     .protected-label {
-      color: #64748b;
+      color: #737373;
       font-size: 12px;
       font-weight: 600;
     }
@@ -767,7 +742,7 @@ import { AuthService } from '../../../core/services/auth.service';
     .loading-message {
       text-align: center;
       padding: 25px;
-      color: #64748b;
+      color: #737373;
       font-size: 13px;
     }
 
